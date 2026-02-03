@@ -4,7 +4,8 @@ import TodoItem from "./components/TodoItem";
 import {nanoid} from 'nanoid';
 
 function App() {
-  const [todos, setTodos] = React.useState([{description: "Your first task", isCompleted: false}])
+
+  const [todos, setTodos] = React.useState([])
   const [value, setValue] = React.useState("")
   const addTask = () => {
     if (value.trim()) {
@@ -27,11 +28,13 @@ function App() {
       return todo;
     }))
   }
+
   return (
     <div className="App">
       <h1 className="tittle">Todolist</h1>
       <div className="input_block">
-        <input value={value} onChange={(e) => setValue(e.target.value)} className="input" type="text" name=""
+        <input placeholder="Your task" value={value} onChange={(e) => setValue(e.target.value)} className="input"
+               type="text" name=""
                id=""/>
         <button onClick={addTask} className="input_block__button">Add task</button>
       </div>
